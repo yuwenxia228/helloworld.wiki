@@ -34,14 +34,15 @@ ps：今天是第一次使用GitHub记录学习收获，纪念一下！
 ## 模拟new
 `function newCopy(){`<br>
 `var obj = new Object();`<br>
-`var constructor = [].prototype.shift.call(auguments);`<br>
+`var constructor = [].shift.call(auguments);`<br>
 `obj._proto_ = constructor.prototype;`<br>
 `var ret = constructor.apply(obj,arguments);`<br>
 `return typeof(ret) === 'object' ? ret : obj;`<br>
 `}`<br>
 
 ##auguments类数组对象<br>
-arguments是函数的参数对象，类数组不同于数组，不可以直接使用数组方法，但是可以通过call调用，类数组也可以通过索引来访问元素。可以直接改变参数内容，调用函数时传入的参数可以通过name='xxxx'同时改变实参和arguments内容，调用时未绑定的参数不能改变arguments的内容可以改变实参的值（非严格模式下实参和arguments内容共享，基于绑定的前提）。callee函数
+arguments是函数的参数对象，类数组不同于数组，不可以直接使用数组方法，但是可以通过call调用，类数组也可以通过索引来访问元素。可以直接改变参数内容，调用函数时传入的参数可以通过name='xxxx'同时改变实参和arguments内容，调用时未绑定的参数不能改变arguments的内容可以改变实参的值（非严格模式下实参和arguments内容共享，基于绑定的前提）。传入的参数，实参和 arguments 的值会共享，当没有传入时，实参与 arguments 值不会共享。除此之外，以上是在非严格模式下，如果是在严格模式下，实参和 arguments 是不会共享的。callee函数，通过它可以调用函数自身。<br>
+类数组转数组的方法：[].prototype.slice(auguments)或[].prototype.splice(arguments,0)或Array.from(arguments)
 
 ## 多列等高布局
 1、利用margin和padding对冲实现。父容器设置overflow:hidden;padding设置成很大的数值（9999px），margin设置成相反数（-9999px）<br>
